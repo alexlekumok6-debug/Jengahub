@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#1769E8">
+<title>JengaHub — Build, Connect, Grow</title>
+<style>
+:root{--blue:#1769e8;--deep:#0d47a1;--pale:#edf4ff;--ink:#172033;--muted:#68758b;--line:#e6ebf2;--bg:#f5f7fb;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{background:linear-gradient(135deg,var(--blue),#0b4eb7);color:#fff;padding:20px 18px 24px;border-radius:0 0 24px 24px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{font-size:23px;font-weight:850;letter-spacing:.2px}.tag{font-size:12px;opacity:.9}
+.avatar{width:38px;height:38px;border-radius:50%;background:#fff;color:var(--blue);display:grid;place-items:center;font-weight:800}
+.search{margin-top:18px;background:#fff;border-radius:13px;padding:11px 13px;color:#667085;display:flex;gap:8px}
+.search input{border:0;outline:0;width:100%;font:inherit}
+main{max-width:760px;margin:auto;padding:16px 14px 92px}
+h2{font-size:19px;margin:20px 0 10px}h3{font-size:16px;margin:0 0 5px}
+.hero{background:#fff;border:1px solid var(--line);border-radius:18px;padding:17px;margin-top:14px}
+.hero strong{font-size:18px}.hero p{color:var(--muted);margin:5px 0 13px}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+button,.btn{border:0;border-radius:11px;padding:10px 14px;background:var(--blue);color:white;font-weight:700;font-size:14px;cursor:pointer}
+button.secondary{background:var(--pale);color:var(--deep)}button.ghost{background:#f1f3f7;color:#334155}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:13px;min-width:0}
+.emoji{font-size:27px;background:var(--pale);width:48px;height:48px;border-radius:13px;display:grid;place-items:center;margin-bottom:9px}
+.price{font-weight:850;color:var(--deep);margin:6px 0}.muted{color:var(--muted);font-size:13px}
+.pill{display:inline-block;background:#edf4ff;color:#1554b4;border-radius:20px;padding:4px 9px;font-size:11px;font-weight:700}
+.row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.item{display:flex;gap:11px;padding:13px 0;border-bottom:1px solid var(--line)}.item:last-child{border:0}
+.item .emoji{flex:0 0 48px;margin:0}
+.panel{background:white;border:1px solid var(--line);border-radius:16px;padding:15px;margin:12px 0}
+input,textarea,select{width:100%;padding:11px;border:1px solid #dbe2ec;border-radius:10px;font:inherit;margin:5px 0 11px;background:#fff}
+label{font-size:13px;font-weight:700}textarea{min-height:75px;resize:vertical}
+nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:8px 3px calc(8px + env(safe-area-inset-bottom));z-index:5}
+nav button{background:transparent;color:#65738a;padding:6px 5px;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:2px;min-width:55px}
+nav button.active{color:var(--blue);background:var(--pale)}nav b{font-size:19px}
+.notice{font-size:12px;color:#64748b;background:#f8fafc;border-radius:10px;padding:10px;margin-top:12px}
+.empty{text-align:center;padding:30px 12px;color:var(--muted)}
+.hidden{display:none!important}
+@media(min-width:620px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}header{padding-left:max(18px,calc((100% - 730px)/2));padding-right:max(18px,calc((100% - 730px)/2))}}
+</style>
+</head>
+<body>
+<header>
+ <div class="top"><div><div class="brand">JengaHub <span style="font-size:12px">●</span></div><div class="tag">Build, Connect, Grow.</div></div><div class="avatar">J</div></div>
+ <div class="search">⌕ <input id="search" placeholder="Search products, jobs and people" oninput="render()"></div>
+</header>
+<main>
+<section id="home">
+ <div class="hero"><span class="pill">WELCOME TO JENGAHUB</span><p><strong>One place to shop, find opportunities and grow.</strong></p><p>Discover local sellers, job opportunities and business communities across Kenya.</p><div class="actions"><button onclick="go('shop')">Explore marketplace</button><button class="secondary" onclick="go('jobs')">Find jobs</button></div></div>
+ <h2>Explore JengaHub</h2><div class="grid">
+  <div class="card" onclick="go('shop')"><div class="emoji">🛍️</div><h3>Marketplace</h3><div class="muted">Discover products from local sellers.</div></div>
+  <div class="card" onclick="go('jobs')"><div class="emoji">💼</div><h3>Jobs</h3><div class="muted">Find vacancies and opportunities.</div></div>
+  <div class="card" onclick="go('community')"><div class="emoji">🤝</div><h3>Community</h3><div class="muted">Share updates and connect.</div></div>
+  <div class="card" onclick="go('profile')"><div class="emoji">🏪</div><h3>Your business</h3><div class="muted">Create a seller profile and list items.</div></div>
+ </div>
+ <h2>Popular today</h2><div id="homeProducts" class="grid"></div>
+</section>
+<section id="shop" class="hidden">
+ <div class="row"><h2>Marketplace</h2><button onclick="showForm('productForm')">＋ Sell item</button></div>
+ <div class="muted">Browse products listed by the JengaHub community.</div><div id="products" class="grid" style="margin-top:12px"></div>
+ <div id="productForm" class="panel hidden"><h3>List a product</h3><label>Product name</label><input id="pname" placeholder="e.g. Ladies handbag"><label>Price (KSh)</label><input id="pprice" type="number" min="1" placeholder="e.g. 1500"><label>Category</label><select id="pcat"><option>Fashion</option><option>Electronics</option><option>Home</option><option>Food</option><option>Other</option></select><label>Short description</label><textarea id="pdesc" placeholder="Describe your item"></textarea><div class="actions"><button onclick="addProduct()">Publish listing</button><button class="ghost" onclick="hideForm('productForm')">Cancel</button></div></div>
+</section>
+<section id="jobs" class="hidden">
+ <div class="row"><h2>Jobs & opportunities</h2><button onclick="showForm('jobForm')">＋ Post job</button></div>
+ <div id="jobsList" class="panel"></div>
+ <div id="jobForm" class="panel hidden"><h3>Advertise a vacancy</h3><label>Job title</label><input id="jtitle" placeholder="e.g. Sales assistant"><label>Company</label><input id="jcompany" placeholder="Business name"><label>Location</label><input id="jloc" placeholder="e.g. Nairobi"><label>Details</label><textarea id="jdesc" placeholder="Responsibilities and how to apply"></textarea><div class="actions"><button onclick="addJob()">Publish job</button><button class="ghost" onclick="hideForm('jobForm')">Cancel</button></div></div>
+</section>
+<section id="community" class="hidden">
+ <div class="row"><h2>Community</h2><span class="pill">Connect & grow</span></div>
+ <div class="panel"><h3>Share an update</h3><textarea id="postText" placeholder="What would you like to share with the community?"></textarea><button onclick="addPost()">Share post</button></div>
+ <div id="posts"></div>
+</section>
+<section id="profile" class="hidden">
+ <h2>Your JengaHub profile</h2><div class="panel"><div class="emoji">👤</div><h3>Welcome, future JengaHub seller!</h3><p class="muted">This demo keeps information on this device only. Add a display name to personalize your preview.</p><label>Display name</label><input id="displayName" placeholder="Your name"><label>Business name (optional)</label><input id="businessName" placeholder="Your shop or business"><button onclick="saveProfile()">Save profile on this device</button><p id="profileSaved" class="muted"></p></div>
+ <div class="panel"><h3>How JengaHub can earn revenue</h3><p class="muted">Potential future revenue: seller commissions, paid job adverts, promoted listings and optional business subscriptions. These are not active payment services yet.</p></div>
+ <div class="notice"><b>Demo status:</b> Listings and posts are stored locally in this browser. No real accounts, online database, M-Pesa transactions or public publishing are connected yet. Never enter PINs, OTPs or bank passwords here.</div>
+</section>
+</main>
+<nav>
+ <button class="active" data-tab="home" onclick="go('home')"><b>⌂</b>Home</button>
+ <button data-tab="shop" onclick="go('shop')"><b>🛍</b>Shop</button>
+ <button data-tab="jobs" onclick="go('jobs')"><b>▣</b>Jobs</button>
+ <button data-tab="community" onclick="go('community')"><b>♡</b>Community</button>
+ <button data-tab="profile" onclick="go('profile')"><b>☻</b>Profile</button>
+</nav>
+<script>
+const starterProducts=[
+ {name:"Everyday backpack",price:1800,cat:"Fashion",desc:"Sample marketplace listing",emoji:"🎒"},
+ {name:"Wireless headphones",price:2500,cat:"Electronics",desc:"Sample marketplace listing",emoji:"🎧"},
+ {name:"Home storage set",price:950,cat:"Home",desc:"Sample marketplace listing",emoji:"🧺"}
+];
+const starterJobs=[
+ {title:"Sales Assistant",company:"Sample Retail Business",loc:"Nairobi",desc:"Customer service and sales experience preferred. Contact the employer directly to apply."},
+ {title:"Social Media Assistant",company:"Sample Digital Agency",loc:"Remote / Kenya",desc:"Create posts and support online community engagement."}
+];
+let products=JSON.parse(localStorage.getItem("jh_products")||"null")||starterProducts;
+let jobs=JSON.parse(localStorage.getItem("jh_jobs")||"null")||starterJobs;
+let posts=JSON.parse(localStorage.getItem("jh_posts")||"[]");
+function save(){localStorage.setItem("jh_products",JSON.stringify(products));localStorage.setItem("jh_jobs",JSON.stringify(jobs));localStorage.setItem("jh_posts",JSON.stringify(posts))}
+function go(tab){document.querySelectorAll("main section").forEach(s=>s.classList.add("hidden"));document.getElementById(tab).classList.remove("hidden");document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.tab===tab));render();window.scrollTo(0,0)}
+function showForm(id){document.getElementById(id).classList.remove("hidden")}
+function hideForm(id){document.getElementById(id).classList.add("hidden")}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function productCard(p){return `<div class="card"><div class="emoji">${p.emoji||"📦"}</div><h3>${esc(p.name)}</h3><div class="muted">${esc(p.cat||"Other")}</div><div class="price">KSh ${Number(p.price).toLocaleString("en-KE")}</div><div class="muted">${esc(p.desc||"")}</div><button class="secondary" style="margin-top:10px" onclick="alert('Demo only: contact and checkout features will be connected in the live version.')">View item</button></div>`}
+function render(){let q=(document.getElementById("search")?.value||"").toLowerCase();let ps=products.filter(p=>(p.name+" "+p.cat+" "+p.desc).toLowerCase().includes(q));document.getElementById("products").innerHTML=ps.map(productCard).join("")||'<div class="empty">No matching products yet.</div>';document.getElementById("homeProducts").innerHTML=products.slice(0,3).map(productCard).join("");document.getElementById("jobsList").innerHTML=jobs.filter(j=>(j.title+j.company+j.loc+j.desc).toLowerCase().includes(q)).map(j=>`<div class="item"><div class="emoji">💼</div><div><h3>${esc(j.title)}</h3><div class="muted">${esc(j.company)} · ${esc(j.loc)}</div><p class="muted">${esc(j.desc)}</p><button class="secondary" onclick="alert('Demo only: applications will be enabled in the live version.')">View opportunity</button></div></div>`).join("")||'<div class="empty">No matching jobs.</div>';document.getElementById("posts").innerHTML=posts.slice().reverse().map(p=>`<div class="panel"><b>${esc(p.name||"Community member")}</b><div class="muted">JengaHub community</div><p>${esc(p.text)}</p></div>`).join("")||'<div class="empty">Be the first to share an update.</div>'}
+function addProduct(){let n=document.getElementById("pname").value.trim(),p=Number(document.getElementById("pprice").value);if(!n||!p||p<1){alert("Enter a product name and a valid price.");return}products.unshift({name:n,price:p,cat:document.getElementById("pcat").value,desc:document.getElementById("pdesc").value,emoji:"📦"});save();["pname","pprice","pdesc"].forEach(id=>document.getElementById(id).value="");hideForm("productForm");render();alert("Your sample listing has been added on this device.")}
+function addJob(){let t=document.getElementById("jtitle").value.trim(),c=document.getElementById("jcompany").value.trim();if(!t||!c){alert("Enter a job title and company.");return}jobs.unshift({title:t,company:c,loc:document.getElementById("jloc").value,desc:document.getElementById("jdesc").value});save();hideForm("jobForm");render();alert("Your sample job advert has been added on this device.")}
+function addPost(){let t=document.getElementById("postText").value.trim();if(!t)return;posts.push({text:t,name:localStorage.getItem("jh_name")||"Community member"});save();document.getElementById("postText").value="";render()}
+function saveProfile(){let n=document.getElementById("displayName").value.trim();localStorage.setItem("jh_name",n);localStorage.setItem("jh_business",document.getElementById("businessName").value);document.getElementById("profileSaved").textContent="Profile preview saved on this device."}
+render();
+</script>
+</body></html>
