@@ -109,4 +109,17 @@ function addPost(){let t=document.getElementById("postText").value.trim();if(!t)
 function saveProfile(){let n=document.getElementById("displayName").value.trim();localStorage.setItem("jh_name",n);localStorage.setItem("jh_business",document.getElementById("businessName").value);document.getElementById("profileSaved").textContent="Profile preview saved on this device."}
 render();
 </script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+const JENGAHUB_URL = "https://wjoklwwtzjwviyahxoki.supabase.co";
+
+const JENGAHUB_KEY = "sb_publishable_FhENXXEWLGh54WYC-0ce_A_o96pPiLn";
+
+window.jengaHubClient = window.supabase.createClient(
+  JENGAHUB_URL,
+  JENGAHUB_KEY
+);
+</script>
+
 </body></html>
